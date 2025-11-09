@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <style>
+    #mensagemErro {
+      color: red;
+      display: none;
+      margin-top: 10px;
+    }
+
+    #mensagemSucesso {
+      color: green;
+      display: none;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Login</h1>
+  <form id="formLogin">
+    <label for="username">Usuário:</label>
+    <input type="text" id="username" name="username"><br><br>
+
+    <label for="password">Senha:</label>
+    <input type="password" id="password" name="password"><br><br>
+
+    <button type="button" id="btnLogin">Login</button>
+  </form>
+
+  <div id="mensagemErro"></div>
+  <div id="mensagemSucesso"></div>
+
+  <script>
+    document.getElementById("btnLogin").addEventListener("click", function () {
+      var username = document.getElementById("username").value;
+      var password = document.getElementById("password").value;
+
+      var mensagemErro = document.getElementById("mensagemErro");
+      var mensagemSucesso = document.getElementById("mensagemSucesso");
+
+      // Resetar mensagens
+      mensagemErro.style.display = "none";
+      mensagemSucesso.style.display = "none";
+
+      if (!username || !password) {
+        mensagemErro.textContent = "Preencha todos os campos!";
+        mensagemErro.style.display = "block";
+      } else if (username === "admin" && password === "12345") {
+        mensagemSucesso.textContent = "Login bem-sucedido!";
+        mensagemSucesso.style.display = "block";
+      } else if (username !== "admin") {
+        mensagemErro.textContent = "Usuário inexistente!";
+        mensagemErro.style.display = "block";
+      } else {
+        mensagemErro.textContent = "Senha incorreta!";
+        mensagemErro.style.display = "block";
+      }
+    });
+  </script>
+</body>
+
+</html>
